@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Саша, с Новым 2027 годом!</title>
+  <meta name="description" content="Новогоднее поздравление и итоги 2026 года — от Кирилла">
+  <meta name="theme-color" content="#0E2619">
+  <meta property="og:title" content="Саша, с Новым 2027 годом!">
+  <meta property="og:description" content="Итоги нашего года и пара слов от Кирилла">
+  <meta property="og:image" content="assets/photos/meet.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2619'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23D8B66E'%3E27%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== ЭКРАН 1: ОТСЧЁТ ДО КУРАНТОВ ===== -->
+  <section id="gate" class="overlay gate" aria-labelledby="gate-title">
+    <div class="lights" aria-hidden="true"></div>
+    <div class="gate__inner">
+      <p class="eyebrow">Для Саши · от Кирилла</p>
+      <h1 id="gate-title" class="gate__title">Сюрприз откроется<br><em>под бой курантов</em></h1>
+
+      <div class="countdown" role="timer" aria-label="До Нового года осталось">
+        <div class="countdown__cell"><span id="cd-h">00</span><small>часов</small></div>
+        <i class="countdown__sep" aria-hidden="true"></i>
+        <div class="countdown__cell"><span id="cd-m">00</span><small>минут</small></div>
+        <i class="countdown__sep" aria-hidden="true"></i>
+        <div class="countdown__cell"><span id="cd-s">00</span><small>секунд</small></div>
+      </div>
+
+      <p class="gate__note">1 января 2027 · 00:00 по Москве<br>Не закрывай вкладку — всё откроется само</p>
+    </div>
+  </section>
+
+  <!-- ===== ЭКРАН 2: КОНВЕРТ ===== -->
+  <section id="intro" class="overlay intro" aria-labelledby="intro-title" hidden>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="intro__inner">
+      <p class="eyebrow">С Новым годом</p>
+      <h2 id="intro-title" class="intro__title">Тебе <em>письмо</em></h2>
+
+      <button id="envelope" class="envelope" type="button" aria-label="Открыть письмо от Кирилла">
+        <span class="envelope__back"></span>
+        <span class="envelope__letter">
+          <span class="envelope__to">Саше</span>
+          <span class="envelope__rule"></span>
+          <span class="envelope__rule short"></span>
+          <span class="envelope__from">с теплом, Кирилл</span>
+        </span>
+        <span class="envelope__front"></span>
+        <span class="envelope__flap"></span>
+        <span class="envelope__seal" aria-hidden="true">К</span>
+      </button>
+
+      <p class="intro__hint">Нажми на печать — включится музыка</p>
+    </div>
+  </section>
+
+  <!-- ===== ОСНОВНОЙ САЙТ ===== -->
+  <main id="main" aria-hidden="true">
+
+    <!-- HERO -->
+    <section class="hero section--dark">
+      <div class="lights" aria-hidden="true"></div>
+
+      <div class="ornaments" aria-hidden="true">
+        <span class="orn" style="--x: 5%;  --len: 110px; --s: 30px; --d: 0s;"></span>
+        <span class="orn orn--red" style="--x: 12%; --len: 200px; --s: 22px; --d: -1.2s;"></span>
+        <span class="orn orn--green" style="--x: 19%; --len: 70px;  --s: 18px; --d: -2.1s;"></span>
+        <span class="orn orn--red" style="--x: 90%; --len: 150px; --s: 26px; --d: -0.6s;"></span>
+        <span class="orn" style="--x: 96%; --len: 60px;  --s: 16px; --d: -1.7s;"></span>
+      </div>
+
+      <header class="topbar container">
+        <span class="topbar__mark">С · К</span>
+        <span class="topbar__date">31.12.2026 <span aria-hidden="true">→</span> 01.01.2027</span>
+      </header>
+
+      <div class="hero__grid container">
+        <div class="hero__text">
+          <p class="eyebrow">Поздравление и итоги года</p>
+          <h1 class="hero__title">Саша,<br><em>с Новым</em><br><span class="foil">2027</span> годом</h1>
+          <p class="hero__lead">Наш общий год — в&nbsp;цифрах, в&nbsp;истории и&nbsp;в&nbsp;паре тёплых слов от&nbsp;меня.</p>
+          <a class="btn btn--gold" href="#story">Открыть итоги
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <figure class="hero__photo">
+          <div class="arch">
+            <img src="assets/photos/meet.jpg" width="1080" height="810" alt="Кирилл и Саша — селфи в летнем парке" fetchpriority="high">
+          </div>
+          <figcaption>Лето 2026 — наконец-то вживую</figcaption>
+        </figure>
+      </div>
+
+      <a class="scroll-cue" href="#story" aria-label="Листать вниз"><span></span></a>
+    </section>
+
+    <!-- ИСТОРИЯ -->
+    <section id="story" class="story section--paper">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--dark">Наша история</p>
+          <h2 class="h2">Четыре главы,<br><em>которые привели нас сюда</em></h2>
+        </header>
+
+        <ol class="chapters">
+          <li class="chapter reveal">
+            <span class="chapter__num">I</span>
+            <h3 class="chapter__title">Детство</h3>
+            <p>Мы ведь родня — пусть и&nbsp;дальняя. В&nbsp;детстве вместе ездили в&nbsp;поездки, и&nbsp;тогда никто бы не&nbsp;поверил, что однажды у&nbsp;нас будет общее дело.</p>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">II</span>
+            <h3 class="chapter__title">Десять лет спустя</h3>
+            <p>Целых десять лет почти не&nbsp;пересекались — и&nbsp;вдруг поймали коннект. Как будто никакой паузы и&nbsp;не&nbsp;было.</p>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">III</span>
+            <h3 class="chapter__title">Одна команда</h3>
+            <p>Ты&nbsp;— маркетолог и&nbsp;мастер нейросетей, я&nbsp;веду твои инстаграмы: зарубежные инфопродукты, ИИ-блогеры, а&nbsp;теперь и&nbsp;твой личный экспертный аккаунт на&nbsp;русском.</p>
+          </li>
+          <li class="chapter reveal">
+            <span class="chapter__num">IV</span>
+            <h3 class="chapter__title">Встреча вживую</h3>
+            <p>Не&nbsp;в&nbsp;переписке и&nbsp;не&nbsp;в&nbsp;созвонах, а&nbsp;по-настоящему. Пообщались, посмеялись — и&nbsp;стало ясно: это всерьёз и&nbsp;надолго.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ИТОГИ -->
+    <section class="stats section--wine">
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <p class="eyebrow">Итоги</p>
+          <h2 class="h2">2026 <em>в цифрах</em></h2>
+        </header>
+
+        <div class="stats__grid">
+          <div class="stat reveal">
+            <p class="stat__num"><span class="count" data-to="80">80</span><span class="stat__unit">млн+</span></p>
+            <p class="stat__label">охватов</p>
+            <p class="stat__text">Столько раз люди увидели то, что мы сделали</p>
+          </div>
+          <div class="stat reveal">
+            <p class="stat__num"><span class="count" data-to="1000">1&nbsp;000</span><span class="stat__unit">+</span></p>
+            <p class="stat__label">публикаций</p>
+            <p class="stat__text">Посты, рилсы и&nbsp;сторис — почти по&nbsp;три в&nbsp;день</p>
+          </div>
+          <div class="stat reveal">
+            <p class="stat__num"><span class="count" data-to="100">100</span><span class="stat__unit">тыс.+</span></p>
+            <p class="stat__label">подписчиков</p>
+            <p class="stat__text">Живых людей, которым интересно то, что ты делаешь</p>
+          </div>
+          <div class="stat reveal">
+            <p class="stat__num"><span class="count" data-to="1">1</span><span class="stat__unit">старт</span></p>
+            <p class="stat__label">новый проект</p>
+            <p class="stat__text">Твой личный аккаунт про нейросети на&nbsp;русском — и&nbsp;это только начало</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОЖЕЛАНИЯ -->
+    <section class="wishes section--paper">
+      <div class="container wishes__grid">
+        <header class="section-head section-head--left reveal">
+          <p class="eyebrow eyebrow--dark">От Кирилла</p>
+          <h2 class="h2">Чего я желаю<br><em>тебе в 2027</em></h2>
+          <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 12h86M132 12h86M110 3l9 9-9 9-9-9z"/></svg>
+        </header>
+
+        <div class="letter reveal">
+          <ol class="wish-list">
+            <li><span class="wish-list__n">01</span><p>Чтобы все наши запуски венчались успехом</p></li>
+            <li><span class="wish-list__n">02</span><p>Чтобы мечты сбывались — даже самые смелые</p></li>
+            <li><span class="wish-list__n">03</span><p>Здоровья — тебе и&nbsp;твоим близким</p></li>
+            <li><span class="wish-list__n">04</span><p>Счастья в&nbsp;жизни — много и&nbsp;каждый день</p></li>
+          </ol>
+          <p class="letter__sign">Твой Кирилл</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- БИЛЕТ В 2027 -->
+    <section class="pass section--dark">
+      <div class="lights" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <p class="eyebrow">И последнее</p>
+          <h2 class="h2">Твой билет <em>в 2027</em></h2>
+        </header>
+
+        <div class="boarding reveal" id="boarding">
+          <div class="boarding__main">
+            <div class="boarding__top">
+              <span class="boarding__brand">Новогодние авиалинии</span>
+              <span class="boarding__class">Первый класс</span>
+            </div>
+            <div class="boarding__route">
+              <div><small>Откуда</small><b>2026</b></div>
+              <svg class="boarding__plane" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h96" stroke-dasharray="3 6"/><path class="fill" d="M104 4l12 8-12 8 3-8z"/></svg>
+              <div class="ta-r"><small>Куда</small><b>2027</b></div>
+            </div>
+            <dl class="boarding__grid">
+              <div><dt>Пассажир</dt><dd>Саша</dd></div>
+              <div><dt>Вылет</dt><dd>00:00 МСК</dd></div>
+              <div><dt>Багаж</dt><dd>80&nbsp;млн охватов и&nbsp;куча идей</dd></div>
+              <div><dt>Место</dt><dd>у&nbsp;руля новых запусков</dd></div>
+            </dl>
+          </div>
+          <div class="boarding__stub">
+            <small>Действует</small>
+            <b>весь год</b>
+            <span class="boarding__barcode" aria-hidden="true"></span>
+            <small>№ 01·01·27</small>
+          </div>
+        </div>
+
+        <div class="pass__cta">
+          <button class="btn btn--gold" id="celebrate" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.3H21l-5.4 4 2 6.5L12 16l-5.6 3.8 2-6.5L3 9.3h6.8z"/></svg>
+            <span>Забрать билет</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer section--dark">
+      <div class="container">
+        <p class="footer__title">С Новым годом,<br><em>Саша!</em></p>
+        <p class="footer__text">Спасибо за&nbsp;этот год. Дальше — только больше.</p>
+        <p class="footer__sign">Кирилл · 2027</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Музыка -->
+  <audio id="music" src="assets/music.mp3" preload="none" loop></audio>
+  <button id="music-btn" class="music-btn" type="button" aria-label="Включить музыку" aria-pressed="false" hidden>
+    <svg class="music-btn__note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+    <span class="music-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-btn__label">Музыка</span>
+  </button>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
